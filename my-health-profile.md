@@ -38,6 +38,12 @@ _Last updated: [DATE]. Update the baselines and log sections as you go — this 
 - **Top non-exercise levers:** consistent 7–9 hr sleep with a regular schedule, and cutting alcohol (which I'll likely see directly in my morning HRV). A few minutes of slow breathing (~6 breaths/min) most days.
 
 ## Training log (append newest at top)
+- 2026-07-31 — Cardio, 0.00 mi in 00:00:00, avg HR 132, max HR 164, 381 cal. Felt:  pretty good
+- 2026-07-30 — Howell Walking, 0.68 mi in 00:13:04, avg HR 104, max HR 112, 85 cal. Felt: easy
+- 2026-07-28 — Howell Walking, 0.69 mi in 00:12:44, avg HR 97, max HR 107, 84 cal. Felt: easy
+- 2026-07-27 — Howell Walking, 0.71 mi in 00:13:57, avg HR 97, max HR 104, 88 cal. Felt: easy
+- 2026-07-23 — Howell Walking, 0.67 mi in 00:13:07, avg HR 96, max HR 108, 81 cal. Felt: easy
+ 
 - [DATE] — [what I did, how it felt, key metrics]
 - [DATE] — ...
 
