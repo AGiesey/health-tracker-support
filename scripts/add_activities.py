@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Append Garmin Connect activity exports to the Training log in my-health-profile.md.
+"""Append Garmin Connect activity exports to the Effort log in training-log.md.
 
 Usage:
     python scripts/add_activities.py export.csv
-    python scripts/add_activities.py export.csv --profile path/to/my-health-profile.md
+    python scripts/add_activities.py export.csv --log path/to/training-log.md
     python scripts/add_activities.py export.csv --dry-run
+    python scripts/add_activities.py export.csv --include-older
+
+By default, only activities more recent than the most recent date already
+in the Training log are added. Pass --include-older to instead add any row
+whose exact date isn't already logged (e.g. to backfill older activities).
 
 Getting the CSV export from Garmin Connect:
     1. Sign in at https://connect.garmin.com.
@@ -27,7 +32,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-LOG_HEADER = "## Training log (append newest at top)"
+LOG_HEADER = "## Effort log (newest at top)"
 
 DATE_FORMATS = [
     "%Y-%m-%d %H:%M:%S",
@@ -140,22 +145,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_path", type=Path, help="Path to the Garmin Connect CSV export")
     parser.add_argument(
-        "--profile",
+        "--log",
         type=Path,
-        default=Path("my-health-profile.md"),
-        help="Path to my-health-profile.md (default: ./my-health-profile.md)",
+        default=Path("training-log.md"),
+        dest="log_file",
+        help="Path to training-log.md (default: ./training-log.md)",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Print what would be added without writing the file",
     )
+    parser.add_argument(
+        "--include-older",
+        action="store_true",
+        help=(
+            "Add any row whose exact date isn't already logged, even if older "
+            "than the most recent entry (e.g. to backfill). By default, rows "
+            "older than or equal to the most recent logged date are skipped."
+        ),
+    )
     args = parser.parse_args()
 
     if not args.csv_path.exists():
         sys.exit(f"CSV not found: {args.csv_path}")
-    if not args.profile.exists():
-        sys.exit(f"Profile not found: {args.profile}")
+    if not args.log_file.exists():
+        sys.exit(f"Log file not found: {args.log_file}")
 
     with args.csv_path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
@@ -169,19 +184,34 @@ def main():
             )
         rows = list(reader)
 
-    profile_lines = args.profile.read_text(encoding="utf-8").splitlines()
+    log_lines = args.log_file.read_text(encoding="utf-8").splitlines()
     try:
         header_idx = next(
-            i for i, line in enumerate(profile_lines) if line.strip() == LOG_HEADER
+            i for i, line in enumerate(log_lines) if line.strip() == LOG_HEADER
         )
     except StopIteration:
-        sys.exit(f"Couldn't find '{LOG_HEADER}' in {args.profile}")
+        sys.exit(f"Couldn't find '{LOG_HEADER}' in {args.log_file}")
 
     insert_at = header_idx + 1
-    already_logged = existing_dates(profile_lines, insert_at)
+    # The header is followed by a ``` fenced template line showing the entry
+    # format; skip past it so new entries land after the template, not inside it.
+    if insert_at < len(log_lines) and log_lines[insert_at].strip() == "```":
+        closing = next(
+            (i for i in range(insert_at + 1, len(log_lines)) if log_lines[i].strip() == "```"),
+            None,
+        )
+        if closing is not None:
+            insert_at = closing + 1
+
+    already_logged = existing_dates(log_lines, insert_at)
+    most_recent_date = max(
+        (datetime.strptime(d, "%Y-%m-%d").date() for d in already_logged),
+        default=None,
+    )
 
     parsed = []
     skipped_dates = 0
+    skipped_older = 0
     skipped_unparseable = 0
     for row in rows:
         raw_date = row.get(column_map["date"], "")
@@ -192,12 +222,16 @@ def main():
         if date.isoformat() in already_logged:
             skipped_dates += 1
             continue
+        if not args.include_older and most_recent_date is not None and date <= most_recent_date:
+            skipped_older += 1
+            continue
         parsed.append((date, row))
 
     if not parsed:
         print(
             f"No new activities to add. "
-            f"({skipped_dates} already logged, {skipped_unparseable} had unparseable dates)"
+            f"({skipped_dates} already logged, {skipped_older} older than most recent entry, "
+            f"{skipped_unparseable} had unparseable dates)"
         )
         return
 
@@ -210,6 +244,8 @@ def main():
         print(f"  {line}")
     if skipped_dates:
         print(f"Skipped {skipped_dates} row(s) already logged.")
+    if skipped_older:
+        print(f"Skipped {skipped_older} row(s) older than the most recent logged entry.")
     if skipped_unparseable:
         print(f"Skipped {skipped_unparseable} row(s) with an unparseable date.")
 
@@ -217,9 +253,9 @@ def main():
         print("\nDry run — file not modified.")
         return
 
-    updated = profile_lines[:insert_at] + new_lines + profile_lines[insert_at:]
-    args.profile.write_text("\n".join(updated) + "\n", encoding="utf-8")
-    print(f"\nUpdated {args.profile}")
+    updated = log_lines[:insert_at] + new_lines + log_lines[insert_at:]
+    args.log_file.write_text("\n".join(updated) + "\n", encoding="utf-8")
+    print(f"\nUpdated {args.log_file}")
 
 
 if __name__ == "__main__":

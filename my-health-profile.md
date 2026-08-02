@@ -15,7 +15,7 @@ _Last updated: [DATE]. Update the baselines and log sections as you go — this 
 
 ## Current baselines (update as these settle / change)
 - **Overnight HRV (Garmin, RMSSD):** ~21 ms average. Tracking started ~2 weeks ago, so still stabilizing. Treat as trend vs. my own baseline, not vs. population tables.
-- **Resting HR:** [fill in from Garmin once stable]
+- **Resting HR:** 56bpm
 - **Max HR:** [unknown — needs a field test or observed max; currently default estimate]
 - **VO2 max (Garmin estimate):** [will populate after some recorded runs/walks; may be blank]
 - **Heart rate zones:** [fill in once calculated by %HRR — see method below]

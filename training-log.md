@@ -12,6 +12,7 @@ _Companion to the health profile. The profile holds stable reference (baselines,
 ```
 - YYYY-MM-DD — [Activity], [dist] mi in [HH:MM:SS], avg HR __, max HR __, __ cal. [Session: __] Felt: __
 ```
+- 2026-08-01 — Howell Walking, 1.16 mi in 00:20:37, avg HR 107, max HR 114, 144 cal. Felt: Good
 - 2026-07-31 — Cardio, 0.00 mi in 00:00:00, avg HR 132, max HR 164, 381 cal. Felt: pretty good
 - 2026-07-30 — Howell Walking, 0.68 mi in 00:13:04, avg HR 104, max HR 112, 85 cal. Felt: easy
 - 2026-07-28 — Howell Walking, 0.69 mi in 00:12:44, avg HR 97, max HR 107, 84 cal. Felt: easy
