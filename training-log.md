@@ -12,6 +12,11 @@ _Companion to the health profile. The profile holds stable reference (baselines,
 ```
 - YYYY-MM-DD — [Activity], [dist] mi in [HH:MM:SS], avg HR __, max HR __, __ cal. [Session: __] Felt: __
 ```
+- 2026-08-06 — Cardio, 0.00 mi in 00:00:00, avg HR 127, max HR 160, 451 cal. Felt: Good - I did 20 minute stationary bike, 4 supersets of bench x10 35lb dumbbels and 10x goblet squats 1 35lb dumbbell then I did a lot of core
+- 2026-08-06 — Cardio, 0.00 mi in 00:00:00, avg HR 127, max HR 160, 451 cal. Felt: Good, a little hard - I did the Pull + Core v1 - upper-body pull + core and I didnt do all of the core
+- 2026-08-04 — Livingston County Golf, 5.27 mi in 00:51:30, avg HR 121, max HR 156, 621 cal. Felt: 
+- 2026-08-04 — Livingston County Golf, 4.18 mi in 01:04:45, avg HR 114, max HR 151, 816 cal. Felt: 
+- 2026-08-02 — Cardio, 0.00 mi in 00:00:00, avg HR 126, max HR 184, 326 cal. Felt: 
 - 2026-08-01 — Howell Walking, 1.16 mi in 00:20:37, avg HR 107, max HR 114, 144 cal. Felt: Good
 - 2026-07-31 — Cardio, 0.00 mi in 00:00:00, avg HR 132, max HR 164, 381 cal. Felt: pretty good
 - 2026-07-30 — Howell Walking, 0.68 mi in 00:13:04, avg HR 104, max HR 112, 85 cal. Felt: easy
